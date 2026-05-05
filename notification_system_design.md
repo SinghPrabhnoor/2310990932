@@ -232,5 +232,106 @@ WHERE n.type = 'Placement'
 
 *Note: `DISTINCT` is used because a student might have received multiple placement notifications in the last 7 days.*
 
+---
 
+# Stage 4
+
+## Performance Optimization for High Traffic
+
+### 1. Suggested Solutions
+To prevent the database from getting overwhelmed by frequent notification fetches on every page load, I suggest the following strategies:
+
+#### A. Caching Layer (Redis)
+Store the most recent notifications and unread counts for each student in an in-memory cache like **Redis**.
+- **Implementation**: When a student loads the page, the app checks Redis first. If the data is missing (cache miss), it fetches from the DB and populates Redis.
+- **Tradeoffs**:
+  - *Pros*: Extremely fast response times (<1ms); significantly reduces DB load.
+  * *Cons*: Requires cache invalidation logic (must update Redis whenever a new notification is added or one is marked as read).
+
+#### B. WebSockets / Push Strategy
+Instead of fetching data on every page load, use a **Push-based approach** (Socket.io or SSE) as designed in Stage 1.
+- **Implementation**: The client only fetches once on the initial load. Subsequent updates are pushed by the server only when they happen.
+- **Tradeoffs**:
+  - *Pros*: Eliminates unnecessary "check for updates" DB queries.
+  * *Cons*: Maintaining 50,000 concurrent WebSocket connections requires significant server memory and a load balancer with sticky sessions.
+
+#### C. Database Read Replicas
+Deploy **Read Replicas** for the PostgreSQL database.
+- **Implementation**: Route all `GET /notifications` requests to a read-only replica, while `INSERT` and `UPDATE` operations go to the primary instance.
+- **Tradeoffs**:
+  - *Pros*: Scales horizontal read capacity; primary DB stays responsive for writes.
+  * *Cons*: Cost of extra DB instances; small possibility of "replication lag" (student might not see a new notification for a few milliseconds).
+
+---
+
+# Stage 5
+
+## Reliability and Bulk Processing
+
+### 1. Shortcomings of the Initial Implementation
+The provided pseudocode has several critical flaws:
+- **Synchronous Execution**: Running 50,000 operations in a single loop will cause the request to time out.
+- **Single Point of Failure**: If the `send_email` API fails (as it did for 200 students), the entire process stops or leaves the system in an inconsistent state.
+- **External Dependency Blocking**: If the Email API is slow, it slows down the DB inserts and the Socket.io pushes.
+- **No Retry Mechanism**: There is no way to resume or retry only the failed emails.
+
+### 2. Reliable Redesign Strategy
+I would redesign this using an **Asynchronous Message Queue** (e.g., BullMQ with Redis or RabbitMQ).
+
+#### Key Principles:
+1. **Decoupling**: The HR action should only create a "Bulk Job" record in the DB and return success immediately.
+2. **Worker Pattern**: Background workers pick up the job and process students in small batches.
+3. **Atomic DB Save**: Save the notification to the DB first. The email should be a secondary, non-blocking task.
+4. **Idempotency**: Check if an email was already sent before sending to prevent duplicates.
+
+### 3. Revised Pseudocode
+
+```javascript
+// HR Controller
+function handle_notify_all_request(student_ids, message) {
+    // 1. Create a "Campaign" record in DB to track progress
+    const campaignId = save_campaign_to_db(message, student_ids.length);
+    
+    // 2. Add a single "Bulk Task" to the Queue
+    notificationQueue.add('process-bulk', { campaignId, student_ids, message });
+    
+    return { success: true, message: "Notification process started in background" };
+}
+
+// Background Worker
+worker.process('process-bulk', async (job) => {
+    const { campaignId, student_ids, message } = job.data;
+    
+    // Process in batches of 100 to avoid memory issues
+    for (let i = 0; i < student_ids.length; i += 100) {
+        const batch = student_ids.slice(i, i + 100);
+        
+        await Promise.all(batch.map(async (student_id) => {
+            try {
+                // 1. Save to DB (Primary source of truth)
+                await save_to_db(student_id, message);
+                
+                // 2. Push to App (Real-time update)
+                push_to_app(student_id, message);
+                
+                // 3. Queue a separate individual email task
+                // This ensures if email fails, it doesn't affect DB/App
+                emailQueue.add('send-single-email', 
+                    { student_id, message, campaignId }, 
+                    { attempts: 3, backoff: 5000 } // Automatic retries
+                );
+            } catch (err) {
+                log_error(`Failed to process student ${student_id}`, err);
+            }
+        }));
+        
+        update_campaign_progress(campaignId, i + batch.length);
+    }
+});
 ```
+
+### 4. Should DB Save and Email happen together?
+**No.** They should be decoupled.
+- **Why?**: The DB save is internal and fast. The Email API is external, unreliable, and slow.
+- **Solution**: Save to the DB first so the student can see the notification in-app immediately. Then, trigger the email asynchronously. This ensures that a failure in the Email API doesn't "roll back" or block the student from getting the notification through other channels.
+
