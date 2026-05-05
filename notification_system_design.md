@@ -197,7 +197,7 @@ WHERE student_id = 1042 AND is_read = FALSE;
 ```sql
 SELECT * FROM notifications 
 WHERE studentID = 1042 AND isRead = false
-ORDER BY createdAt DESC;
+ORDER BY createdAt ASC;
 ```
 
 - **Accuracy**: The query is logically accurate for its intended purpose.
@@ -209,7 +209,7 @@ ORDER BY createdAt DESC;
 ### 2. Computation Cost
 - **Without Index**: **O(N)** time complexity (where N = 5,000,000). The database reads every block from disk.
 - **With Single Index (`studentID`)**: **O(K log K)** where K is the number of notifications for student 1042. The `log K` comes from the sorting operation.
-- **With Composite Index**: **O(log N)**. A composite index on `(studentID, isRead, createdAt DESC)` allows the database to find the exact range of unread notifications already in the correct order.
+- **With Composite Index**: **O(log N)**. A composite index on `(studentID, isRead, createdAt)` allows the database to find the exact range of unread notifications already in the correct order.
 
 ### 3. Advice: "Index every column"
 **Effectiveness**: **Not effective / Bad Advice**.
