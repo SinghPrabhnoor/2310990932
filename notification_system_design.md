@@ -379,4 +379,31 @@ I suggest using a **Min-Heap of size 10** to maintain the top 10 notifications e
 ### 3. Implementation Code
 The implementation can be found in the `priority_inbox.js` file. It uses `axios` to fetch from the provided Notification API and applies the scoring algorithm to determine the top 10.
 
+---
+
+# Stage 7
+
+## Frontend Implementation (React/Next.js)
+
+### 1. Technology Stack
+- **Framework**: Next.js 14+ (App Router) with TypeScript.
+- **UI Library**: **Material UI (MUI)** used exclusively for all components and layout.
+- **State Management**: React Hooks (`useState`, `useEffect`) for filters and pagination.
+- **Persistence**: `localStorage` to persist "viewed" status across sessions.
+
+### 2. Key Features
+- **Responsive Dashboard**: A clean, centralized hub for all campus updates.
+- **Dynamic Filtering**: Real-time filtering using the expanded API query parameters (`notification_type`).
+- **Priority View**: A dedicated "Priority Inbox" tab that fetches and displays the top 'n' most important updates using the scoring algorithm.
+- **Visual Cues**:
+  - **Unread**: High-contrast blue border, light blue background, and a "New" chip.
+  - **Read**: Subtle grey border and white background.
+  - **Badge**: A global notification count in the App Bar.
+
+### 3. Design Principles
+- **UX-First**: Minimized clutter by using Card-based layouts and intuitive iconography (Work for Placements, School for Results).
+- **Error Handling**: Implemented loading states (CircularProgress) and "No results" fallbacks.
+- **Mobile First**: Built with MUI's responsive Grid system to ensure seamless viewing on phones and tablets.
+
+
 
