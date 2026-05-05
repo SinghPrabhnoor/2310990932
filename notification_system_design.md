@@ -335,3 +335,48 @@ worker.process('process-bulk', async (job) => {
 - **Why?**: The DB save is internal and fast. The Email API is external, unreliable, and slow.
 - **Solution**: Save to the DB first so the student can see the notification in-app immediately. Then, trigger the email asynchronously. This ensures that a failure in the Email API doesn't "roll back" or block the student from getting the notification through other channels.
 
+---
+
+# Stage 6
+
+## Priority Inbox Implementation
+
+### 1. Approach: Weighted Scoring Algorithm
+To implement a Priority Inbox that sorts notifications based on both **Type Importance** and **Recency**, I use a weighted scoring model.
+
+#### Weights:
+- **Placement**: 3 (High)
+- **Result**: 2 (Medium)
+- **Event**: 1 (Low)
+
+#### Scoring Formula:
+The score is calculated to ensure that even a slightly older high-weight notification ranks higher than a newer low-weight notification, while still allowing recency to act as the secondary sort key.
+```
+Score = (TypeWeight * Constant) + Timestamp(Unix Seconds)
+```
+Using a large constant for the weight ensures it takes precedence over the timestamp.
+
+### 2. Efficiency: Maintaining the Top 10
+As new notifications stream in, recalculating and re-sorting the entire list of thousands of notifications is inefficient.
+
+#### Proposed Solution: Min-Heap (Priority Queue)
+I suggest using a **Min-Heap of size 10** to maintain the top 10 notifications efficiently.
+
+- **How it works**:
+  1. Initialize a Min-Heap with the first 10 notifications.
+  2. For every new notification:
+     - Calculate its `Priority Score`.
+     - Compare it with the root of the Min-Heap (the current 10th highest priority).
+     - If `New Score > Root Score`:
+       - Remove the root and insert the new notification.
+       - The heap automatically re-balances in **O(log N)** time.
+     - Else: Discard the new notification (it's not in the top 10).
+- **Complexity**:
+  - **Insertion**: O(log 10) ≈ Constant time.
+  - **Space**: O(10) ≈ Constant space.
+- **Benefit**: This allows the system to process a high-velocity stream of notifications while keeping the "Top 10" updated in near real-time without expensive full-table sorts.
+
+### 3. Implementation Code
+The implementation can be found in the `priority_inbox.js` file. It uses `axios` to fetch from the provided Notification API and applies the scoring algorithm to determine the top 10.
+
+
