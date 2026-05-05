@@ -1,0 +1,206 @@
+[
+  {
+    "depotId": 1,
+    "availableHours": 60,
+    "totalImpact": 80,
+    "taskCount": 12,
+    "tasks": [
+      {
+        "id": "871ddcf5-0bba-4233-bf12-c776c496e314",
+        "duration": 7,
+        "impact": 10
+      },
+      {
+        "id": "0bf780cb-1099-4f61-99bf-dec95a7063b6",
+        "duration": 3,
+        "impact": 10
+      },
+      {
+        "id": "18c655b2-380d-4295-8905-863f0de32c8f",
+        "duration": 2,
+        "impact": 9
+      },
+      {
+        "id": "9e08defa-7bb5-4a83-9e29-417165922894",
+        "duration": 6,
+        "impact": 9
+      },
+      {
+        "id": "52635341-7c5f-475a-9839-4676f8fe5fd4",
+        "duration": 1,
+        "impact": 5
+      },
+      {
+        "id": "8a7ff5b1-335c-4a2f-96d8-09c4a362e781",
+        "duration": 6,
+        "impact": 10
+      },
+      {
+        "id": "72a91abc-4ed7-492c-9e99-348e7437953b",
+        "duration": 5,
+        "impact": 9
+      },
+      {
+        "id": "ec40b581-bdfc-43e0-a047-871fdafe8167",
+        "duration": 7,
+        "impact": 3
+      },
+      {
+        "id": "d6372f32-852b-46a9-8e8c-e730fecc3c22",
+        "duration": 5,
+        "impact": 5
+      },
+      {
+        "id": "4b6e22ee-b4ed-45a4-a6af-5294b0d69f37",
+        "duration": 1,
+        "impact": 3
+      },
+      {
+        "id": "73ce9dca-1536-4a7a-9f1e-c67083afad61",
+        "duration": 6,
+        "impact": 2
+      },
+      {
+        "id": "264e638f-1c7a-4d67-9f9c-53f3d1766d37",
+        "duration": 1,
+        "impact": 5
+      }
+    ]
+  },
+  {
+    "depotId": 2,
+    "availableHours": 135,
+    "totalImpact": 80,
+    "taskCount": 12,
+    "tasks": [
+      {
+        "id": "871ddcf5-0bba-4233-bf12-c776c496e314",
+        "duration": 7,
+        "impact": 10
+      },
+      {
+        "id": "0bf780cb-1099-4f61-99bf-dec95a7063b6",
+        "duration": 3,
+        "impact": 10
+      },
+      {
+        "id": "18c655b2-380d-4295-8905-863f0de32c8f",
+        "duration": 2,
+        "impact": 9
+      },
+      {
+        "id": "9e08defa-7bb5-4a83-9e29-417165922894",
+        "duration": 6,
+        "impact": 9
+      },
+      {
+        "id": "52635341-7c5f-475a-9839-4676f8fe5fd4",
+        "duration": 1,
+        "impact": 5
+      },
+      {
+        "id": "8a7ff5b1-335c-4a2f-96d8-09c4a362e781",
+        "duration": 6,
+        "impact": 10
+      },
+      {
+        "id": "72a91abc-4ed7-492c-9e99-348e7437953b",
+        "duration": 5,
+        "impact": 9
+      },
+      {
+        "id": "ec40b581-bdfc-43e0-a047-871fdafe8167",
+        "duration": 7,
+        "impact": 3
+      },
+      {
+        "id": "d6372f32-852b-46a9-8e8c-e730fecc3c22",
+        "duration": 5,
+        "impact": 5
+      },
+      {
+        "id": "4b6e22ee-b4ed-45a4-a6af-5294b0d69f37",
+        "duration": 1,
+        "impact": 3
+      },
+      {
+        "id": "73ce9dca-1536-4a7a-9f1e-c67083afad61",
+        "duration": 6,
+        "impact": 2
+      },
+      {
+        "id": "264e638f-1c7a-4d67-9f9c-53f3d1766d37",
+        "duration": 1,
+        "impact": 5
+      }
+    ]
+  },
+  {
+    "depotId": 3,
+    "availableHours": 188,
+    "totalImpact": 80,
+    "taskCount": 12,
+    "tasks": [
+      {
+        "id": "871ddcf5-0bba-4233-bf12-c776c496e314",
+        "duration": 7,
+        "impact": 10
+      },
+      {
+        "id": "0bf780cb-1099-4f61-99bf-dec95a7063b6",
+        "duration": 3,
+        "impact": 10
+      },
+      {
+        "id": "18c655b2-380d-4295-8905-863f0de32c8f",
+        "duration": 2,
+        "impact": 9
+      },
+      {
+        "id": "9e08defa-7bb5-4a83-9e29-417165922894",
+        "duration": 6,
+        "impact": 9
+      },
+      {
+        "id": "52635341-7c5f-475a-9839-4676f8fe5fd4",
+        "duration": 1,
+        "impact": 5
+      },
+      {
+        "id": "8a7ff5b1-335c-4a2f-96d8-09c4a362e781",
+        "duration": 6,
+        "impact": 10
+      },
+      {
+        "id": "72a91abc-4ed7-492c-9e99-348e7437953b",
+        "duration": 5,
+        "impact": 9
+      },
+      {
+        "id": "ec40b581-bdfc-43e0-a047-871fdafe8167",
+        "duration": 7,
+        "impact": 3
+      },
+      {
+        "id": "d6372f32-852b-46a9-8e8c-e730fecc3c22",
+        "duration": 5,
+        "impact": 5
+      },
+      {
+        "id": "4b6e22ee-b4ed-45a4-a6af-5294b0d69f37",
+        "duration": 1,
+        "impact": 3
+      },
+      {
+        "id": "73ce9dca-1536-4a7a-9f1e-c67083afad61",
+        "duration": 6,
+        "impact": 2
+      },
+      {
+        "id": "264e638f-1c7a-4d67-9f9c-53f3d1766d37",
+        "duration": 1,
+        "impact": 5
+      }
+    ]
+  }
+]
